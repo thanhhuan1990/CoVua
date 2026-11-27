@@ -1,4 +1,4 @@
+• Sửa lỗi bài thế, Buổi tập hôm nay và Ôn sổ tay: chọn được quân nhưng không đi được
 • Sửa lỗi Buổi tập hôm nay và Bài hôm nay không tải được bài
 • Kho bài thế đầy đủ đã trở lại
 • Quảng cáo gọn gàng hơn: không hiện khi bấm Ván mới, Đóng hay Về trang chủ
-• Cải thiện độ ổn định

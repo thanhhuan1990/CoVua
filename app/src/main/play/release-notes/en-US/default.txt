@@ -1,3 +1,4 @@
+• Fixed puzzles, Today's practice and notebook review: pieces could be selected but not moved
 • Fixed Today's practice and Today's puzzle not loading
 • The full puzzle collection is back
 • Cleaner ads: no ads when you tap New game, Close or Back to home
