@@ -158,7 +158,8 @@ fun ColumnScope.PuzzleTrainer(
     var result by remember(puzzle.id) { mutableStateOf<PuzzleResult?>(null) }
     val startedAt by remember(puzzle.id) { mutableLongStateOf(System.currentTimeMillis()) }
 
-    val legal = remember(version, resetKey) { session.pos.legalMoves() }
+    // Theo đúng phiên giải (đổi bài / làm lại → phiên mới), không chỉ theo số nước đã đi.
+    val legal = remember(session, version) { session.pos.legalMoves() }
     val targets = if (selected >= 0) legal.filter { Moves.from(it) == selected }.map { Moves.to(it) }.toSet() else emptySet()
 
     fun finish(success: Boolean) {
@@ -247,7 +248,8 @@ fun ColumnScope.PuzzleTrainer(
             board = session.pos.board.copyOf(), flipped = puzzle.side < 0, style = settings.pieceStyle, selected = selected, targets = targets,
             lastMove = lastMove, version = version, arrows = listOfNotNull(hintArrow),
             checkSquare = if (session.pos.inCheck()) session.pos.kingSquare(session.pos.side) else -1,
-            onTap = ::tap,
+            // Lambda mới theo thế cờ/ô đích hiện tại – tránh compiler ghi nhớ tham chiếu ::tap với targets cũ.
+            onTap = remember(session, puzzle, targets) { { sq: Int -> tap(sq) } },
         )
     }
     livesLeft?.let { l -> Text(t("Lượt thử: ", "Tries: ", "机会：", "挑戦回数：") + "♥".repeat(l.coerceAtLeast(0)) + "♡".repeat(((lives ?: 0) - l).coerceAtLeast(0)), color = Red, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
@@ -347,7 +349,8 @@ fun ColumnScope.ReviewTrainer(
     Box(Modifier.padding(8.dp)) {
         BoardView(
             board = board, flipped = flipped, style = settings.pieceStyle, selected = selected, targets = targets,
-            lastMove = lastMove, arrows = arrows, version = if (answered == null) 0 else 1, onTap = ::tap,
+            lastMove = lastMove, arrows = arrows, version = if (answered == null) 0 else 1,
+            onTap = remember(card, targets) { { sq: Int -> tap(sq) } },
         )
     }
     Spacer(Modifier.weight(1f))

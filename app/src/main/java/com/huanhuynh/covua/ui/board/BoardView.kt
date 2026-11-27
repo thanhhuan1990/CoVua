@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -72,6 +74,10 @@ fun BoardView(
     showCoords: Boolean = true,
     onTap: ((Int) -> Unit)? = null,
 ) {
+    // Luôn gọi bản onTap mới nhất: pointerInput chạy lâu, không được giữ closure của lần compose đầu
+    // (trước đây: chọn được quân nhưng chạm ô đích không đi được – ô đích lấy từ lần compose đầu, rỗng).
+    val currentOnTap by rememberUpdatedState(onTap)
+    val tappable = onTap != null
     val anim = remember { Animatable(1f) }
     LaunchedEffect(version) {
         if (lastMove != 0) {
@@ -92,15 +98,15 @@ fun BoardView(
         modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .pointerInput(flipped, onTap) {
-                if (onTap == null) return@pointerInput
+            .pointerInput(flipped, tappable) {
+                if (!tappable) return@pointerInput
                 detectTapGestures { o ->
                     val g = geometry(size.width.toFloat(), size.height.toFloat())
                     val vc = ((o.x - g.left) / g.cell).toInt()
                     val vr = ((o.y - g.top) / g.cell).toInt()
                     if (o.x < g.left || o.y < g.top || vc !in 0..7 || vr !in 0..7) return@detectTapGestures
                     val (c, r) = if (flipped) (7 - vc) to vr else vc to (7 - vr)
-                    onTap(r * 8 + c)
+                    currentOnTap?.invoke(r * 8 + c)
                 }
             },
     ) {
