@@ -4,10 +4,10 @@ import com.huanhuynh.covua.i18n.t
 
 /** Danh hiệu trong app theo cấp cao nhất đã thắng khi KHÔNG chấp. Chỉ lên, không tụt. Không dùng tên phong cấp chính thức. */
 object Titles {
-    private val NAMES_VI = listOf("Tân thủ", "Học trò", "Kỳ hữu", "Tay cờ câu lạc bộ", "Tay cờ phường", "Cao thủ phường", "Cao thủ quận", "Kỳ tài", "Đại kỳ tài")
-    private val NAMES_EN = listOf("Newcomer", "Student", "Chess friend", "Club player", "Ward player", "Ward champion", "District champion", "Prodigy", "Grand prodigy")
-    private val NAMES_ZH = listOf("新手", "学生", "棋友", "俱乐部棋手", "街坊棋手", "街坊高手", "区级高手", "棋才", "大棋才")
-    private val NAMES_JA = listOf("新人", "弟子", "チェス仲間", "クラブの常連", "町内の指し手", "町内の強豪", "地区の強豪", "天才", "大天才")
+    private val NAMES_VI = listOf("Tân thủ", "Học trò", "Kỳ hữu", "Tay cờ câu lạc bộ", "Tay cờ phường", "Cao thủ phường", "Cao thủ quận", "Kỳ tài", "Đại kỳ tài", "Huyền thoại", "Bất khả chiến bại")
+    private val NAMES_EN = listOf("Newcomer", "Student", "Chess friend", "Club player", "Ward player", "Ward champion", "District champion", "Prodigy", "Grand prodigy", "Legend", "Unbeatable")
+    private val NAMES_ZH = listOf("新手", "学生", "棋友", "俱乐部棋手", "街坊棋手", "街坊高手", "区级高手", "棋才", "大棋才", "传奇", "无敌")
+    private val NAMES_JA = listOf("新人", "弟子", "チェス仲間", "クラブの常連", "町内の指し手", "町内の強豪", "地区の強豪", "天才", "大天才", "伝説", "無敵")
     private val NAMES: List<String> get() = when (com.huanhuynh.covua.i18n.I18n.lang) {
         com.huanhuynh.covua.i18n.Lang.EN -> NAMES_EN
         com.huanhuynh.covua.i18n.Lang.ZH -> NAMES_ZH
@@ -16,7 +16,7 @@ object Titles {
     }
 
     /** [highestLevelWon] = 0 nếu chưa thắng ván nào. */
-    fun of(highestLevelWon: Int): String = NAMES[highestLevelWon.coerceIn(0, 8)]
+    fun of(highestLevelWon: Int): String = NAMES[highestLevelWon.coerceIn(0, com.huanhuynh.covua.engine.Level.MAX)]
 
     val SUBTITLE: String get() = t("danh hiệu trong app", "in-app title", "应用内称号", "アプリ内の称号")
 }

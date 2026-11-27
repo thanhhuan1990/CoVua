@@ -4,8 +4,8 @@ import com.huanhuynh.covua.i18n.t
 import kotlin.random.Random
 
 /**
- * 8 cấp độ máy. Cấp 1–3: engine thuần Kotlin có "nhiễu" (đi như người mới); cấp 4–8: Stockfish giới hạn Elo
- * ([elo], null = sức tối đa). Không có Stockfish thì mọi cấp dùng [depth]/[timeMs]/[noise] của engine Kotlin.
+ * 10 cấp độ máy. Cấp 1–3: engine thuần Kotlin có "nhiễu" (đi như người mới); cấp 4–9: Stockfish giới hạn Elo
+ * (Stockfish 11 cho đặt tối đa 2850); cấp 10: Stockfish sức tối đa, nghĩ lâu hơn ([elo] = 0). Không có Stockfish thì mọi cấp dùng [depth]/[timeMs]/[noise] của engine Kotlin.
  */
 enum class Level(
     val id: Int,
@@ -27,7 +27,9 @@ enum class Level(
     L5(5, "Khá", "Khoảng 1700 Elo – chơi chắc, biết đòn chiến thuật.", 5, 600, 0, 0.0, 1700, 400),
     L6(6, "Giỏi", "Khoảng 2000 Elo – trình độ câu lạc bộ mạnh.", 7, 1000, 0, 0.0, 2000, 600),
     L7(7, "Kiện tướng", "Khoảng 2400 Elo – rất khó thắng.", 10, 2000, 0, 0.0, 2400, 900),
-    L8(8, "Đại kiện tướng", "Stockfish sức tối đa – gần như không thể thắng.", 16, 3000, 0, 0.0, 0, 1500);
+    L8(8, "Đại kiện tướng", "Khoảng 2650 Elo – trình độ đại kiện tướng.", 16, 3000, 0, 0.0, 2650, 1200),
+    L9(9, "Siêu đại kiện tướng", "Khoảng 2850 Elo – ngang các kỳ thủ hàng đầu thế giới.", 18, 4000, 0, 0.0, 2850, 1500),
+    L10(10, "Vua cờ", "Stockfish sức tối đa, nghĩ lâu hơn – gần như không thể thắng.", 20, 5000, 0, 0.0, 0, 3000);
 
     val title: String get() = t(titleVi, TITLES_EN[id], TITLES_ZH[id], TITLES_JA[id])
     val blurb: String get() = t(blurbVi, BLURBS_EN[id], BLURBS_ZH[id], BLURBS_JA[id])
@@ -36,25 +38,30 @@ enum class Level(
     val usesStockfish: Boolean get() = id >= 4
 
     companion object {
-        private val TITLES_EN = listOf("", "Beginner", "Novice", "Casual player", "Club player", "Strong", "Expert", "Master", "Grandmaster")
-        private val TITLES_ZH = listOf("", "初学", "入门", "业余", "棋手", "好手", "高手", "大师", "特级大师")
-        private val TITLES_JA = listOf("", "入門", "初心者", "アマ初級", "アマ中級", "アマ上級", "強豪", "マスター", "グランドマスター")
+        /** Cấp cao nhất. */
+        const val MAX = 10
+
+        private val TITLES_EN = listOf("", "Beginner", "Novice", "Casual player", "Club player", "Strong", "Expert", "Master", "Grandmaster", "Super grandmaster", "Chess king")
+        private val TITLES_ZH = listOf("", "初学", "入门", "业余", "棋手", "好手", "高手", "大师", "特级大师", "超级特级大师", "棋王")
+        private val TITLES_JA = listOf("", "入門", "初心者", "アマ初級", "アマ中級", "アマ上級", "強豪", "マスター", "グランドマスター", "スーパーGM", "チェス王")
         private val BLURBS_EN = listOf(
             "", "Moves almost at random and drops pieces – for learning how the pieces move.", "Sees captures right in front of it, still leaves gaps.",
             "Looks 2–3 moves ahead, sometimes plays sub-optimally.", "About 1400 Elo – rarely drops pieces. Good for casual players.",
             "About 1700 Elo – solid, knows tactics.", "About 2000 Elo – strong club level.", "About 2400 Elo – very hard to beat.",
-            "Full-strength Stockfish – almost unbeatable.",
+            "About 2650 Elo – grandmaster level.", "About 2850 Elo – on par with the world's top players.",
+            "Full-strength Stockfish, thinking longer – almost unbeatable.",
         )
         private val BLURBS_ZH = listOf(
             "", "几乎乱走、常丢子——用来熟悉走法。", "能看到眼前的吃子，漏洞还多。", "能算2–3步，偶尔走得不够好。",
             "约1400等级分——很少丢子。适合业余棋友。", "约1700等级分——下得稳，懂战术。", "约2000等级分——强俱乐部水平。",
-            "约2400等级分——很难战胜。", "全力Stockfish——几乎无法战胜。",
+            "约2400等级分——很难战胜。",
+            "约2650等级分——特级大师水平。", "约2850等级分——与世界顶尖棋手相当。", "全力Stockfish，思考更久——几乎无法战胜。",
         )
         private val BLURBS_JA = listOf(
             "", "ほぼランダムに指し、駒をよく取られます – 駒の動きに慣れるために。", "目の前の駒取りは見えますが、まだ隙が多いです。",
             "2〜3手先まで読みますが、時々ミスをします。", "約1400 Elo – 駒をただで取られることはまれ。アマ向け。",
             "約1700 Elo – 堅実で戦術も知っています。", "約2000 Elo – 強いクラブレベル。", "約2400 Elo – 勝つのはとても難しいです。",
-            "全力のStockfish – ほぼ勝てません。",
+            "約2650 Elo – グランドマスター級。", "約2850 Elo – 世界トップ級。", "全力のStockfishがさらに長く考えます – ほぼ勝てません。",
         )
         fun of(id: Int) = entries.firstOrNull { it.id == id } ?: L4
     }

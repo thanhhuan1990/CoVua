@@ -306,7 +306,7 @@ class ReminderPolicyTest {
 
 class MiscTest {
     @Test fun titles() {
-        assertEquals("Tân thủ", Titles.of(0)); assertEquals("Tay cờ phường", Titles.of(4)); assertEquals("Đại kỳ tài", Titles.of(9))
+        assertEquals("Tân thủ", Titles.of(0)); assertEquals("Tay cờ phường", Titles.of(4)); assertEquals("Đại kỳ tài", Titles.of(8)); assertEquals("Bất khả chiến bại", Titles.of(10)); assertEquals("Bất khả chiến bại", Titles.of(12))
     }
 
     @Test fun draw() {

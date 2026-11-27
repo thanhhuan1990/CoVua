@@ -79,10 +79,10 @@ class LevelAdvisor(private val lossStreak: Int = 3, private val winStreak: Int =
                     listOf(LevelSuggestion.Option(harder.label, lv, harder)),
                 )
             }
-            if (lv >= 8) {
+            if (lv >= com.huanhuynh.covua.engine.Level.MAX) {
                 val harder = harderHandicap(h) ?: return null
                 return LevelSuggestion(
-                    LevelSuggestion.Type.HARDER, t("Ba ván thắng liền máy Đại kiện tướng! Thử chấp máy một quân xem?", "Three wins in a row against the Grandmaster! Try giving it piece odds?", "三连胜特级大师！试试让电脑一子？", "グランドマスターに3連勝！コンピュータに駒落ちしてみませんか？"),
+                    LevelSuggestion.Type.HARDER, com.huanhuynh.covua.engine.Level.of(lv).title.let { n -> t("Ba ván thắng liền máy $n! Thử chấp máy một quân xem?", "Three wins in a row against the $n! Try giving it piece odds?", "三连胜${n}！试试让电脑一子？", "${n}に3連勝！コンピュータに駒落ちしてみませんか？") },
                     listOf(LevelSuggestion.Option(harder.label, lv, harder)),
                 )
             }

@@ -115,7 +115,7 @@ class DataStoreToRoomMigrator(
         if (parts.size != 2) return null
         val t = now()
         return GameEntity(
-            status = GameStatus.IN_PROGRESS, mode = GameMode.PRACTICE, level = s.savedLevel.coerceIn(1, 8),
+            status = GameStatus.IN_PROGRESS, mode = GameMode.PRACTICE, level = s.savedLevel.coerceIn(1, com.huanhuynh.covua.engine.Level.MAX),
             playerSide = s.savedSide, startFen = parts[0], moves = parts[1].split(',').filter { it.isNotBlank() }.joinToString(" "), engineVersion = engineVersion,
             startedAt = t,
         )

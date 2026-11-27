@@ -10,7 +10,7 @@ Tên app: Cờ Vua Có Thầy · Chess Coach · 国际象棋老师 · チェス�
 
 | Module / thư mục | Nội dung |
 |---|---|
-| `:engine` | Thuần Kotlin, có unit test. `engine/`: `Position` (nhập thành, bắt tốt qua đường, phong cấp, 50 nước), `Search` (PVS + ID + quiescence + TT), `Eval`, `Notation` (SAN, chữ quân theo ngôn ngữ), `OpeningBook` (33 khai cuộc có tên, 4 ngôn ngữ), `AiPlayer` (8 cấp), `Game` (+PGN), `Handicap` (cờ chấp), `MateProver`, **`Uci`** (`UciEngine`, `Engines`). `coach/`: `Coach`, `Puzzle`/`PuzzleSession` |
+| `:engine` | Thuần Kotlin, có unit test. `engine/`: `Position` (nhập thành, bắt tốt qua đường, phong cấp, 50 nước), `Search` (PVS + ID + quiescence + TT), `Eval`, `Notation` (SAN, chữ quân theo ngôn ngữ), `OpeningBook` (33 khai cuộc có tên, 4 ngôn ngữ), `AiPlayer` (10 cấp; 4–9 Stockfish giới hạn Elo, 10 sức tối đa), `Game` (+PGN), `Handicap` (cờ chấp), `MateProver`, **`Uci`** (`UciEngine`, `Engines`). `coach/`: `Coach`, `Puzzle`/`PuzzleSession` |
 | `:training-core` | Logic huấn luyện thuần: Leitner, lịch tập, chọn bài, gợi ý cấp, Buổi tập, nhắc, danh hiệu |
 | `:tools` | JVM app: `ChessMiner` (tự đánh + đào bài chiếu hết, chứng minh nước đầu duy nhất), `ContentPacker` → `app/src/main/assets/content/*.json.gz` |
 | `engine-native/build_stockfish.sh` | Build Stockfish (mặc định sf_11) bằng NDK → `app/src/main/jniLibs/<abi>/libstockfish.so` |

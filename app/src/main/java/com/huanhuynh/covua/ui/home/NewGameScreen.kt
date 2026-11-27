@@ -70,9 +70,9 @@ fun NewGameScreen(settings: AppSettings, onBack: () -> Unit, handicapEnabled: Bo
                 Text(if (playOnly) (if (pos.side > 0) t("Trắng đi trước. Ván này không tính vào gợi ý cấp.", "White moves first. This game doesn't affect level suggestions.", "白方先走。本局不计入等级建议。", "白が先手です。この対局はレベル提案に含まれません。") else t("Đen đi trước. Ván này không tính vào gợi ý cấp.", "Black moves first. This game doesn't affect level suggestions.", "黑方先走。本局不计入等级建议。", "黒が先手です。この対局はレベル提案に含まれません。")) else if (pos.side > 0) t("Trắng đi trước. Thầy vẫn kèm từng nước; ván này không tính vào gợi ý cấp.", "White moves first. Your coach still comments on every move; this game doesn't affect level suggestions.", "白方先走。老师照常点评；本局不计入等级建议。", "白が先手です。先生はいつも通り一手ごとに解説します。この対局はレベル提案に含まれません。") else t("Đen đi trước. Thầy vẫn kèm từng nước; ván này không tính vào gợi ý cấp.", "Black moves first. Your coach still comments on every move; this game doesn't affect level suggestions.", "黑方先走。老师照常点评；本局不计入等级建议。", "黒が先手です。先生はいつも通り一手ごとに解説します。この対局はレベル提案に含まれません。"), fontSize = 12.5.sp, color = Muted, modifier = Modifier.padding(top = 6.dp))
             }
             SectionTitle(t("Cấp độ máy", "Computer level", "电脑等级", "コンピュータのレベル"))
-            for (rowStart in listOf(1, 5)) {
-                Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (i in rowStart until rowStart + 4) {
+            for (row in (1..Level.MAX).chunked(5)) {
+                Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (i in row) {
                         val l = Level.of(i)
                         val on = i == level
                         Column(
@@ -81,7 +81,7 @@ fun NewGameScreen(settings: AppSettings, onBack: () -> Unit, handicapEnabled: Bo
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text("$i", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = if (on) Color.White else Ink)
-                            Text(l.title, fontSize = 10.5.sp, color = if (on) Color.White else Muted, maxLines = 1)
+                            Text(l.title, fontSize = 10.sp, color = if (on) Color.White else Muted, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp))
                         }
                     }
                 }

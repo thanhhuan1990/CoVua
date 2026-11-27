@@ -338,11 +338,11 @@ private fun ColorCard(
     }
 }
 
-/** 8 nấc cấp độ máy. */
+/** Các nấc cấp độ máy. */
 @Composable
 private fun LevelBar(level: Int) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        repeat(8) { i ->
+        repeat(com.huanhuynh.covua.engine.Level.MAX) { i ->
             Box(Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(if (i < level) Gold else Color.White.copy(alpha = 0.28f)))
         }
     }
