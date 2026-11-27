@@ -1,6 +1,6 @@
 # Cờ Vua Có Thầy – Store listing (Google Play)
 
-Package: `com.huanhuynh.covua` · Version 1.1.3 (6) · Danh mục: **Game → Board** · Ngôn ngữ mặc định: **vi-VN** (+ en-US, zh-CN, ja-JP) · Mọi lứa tuổi, có quảng cáo.
+Package: `com.huanhuynh.covua` · Version 1.2.0 (7) · Danh mục: **Game → Board** · Ngôn ngữ mặc định: **vi-VN** (+ en-US, zh-CN, ja-JP) · Mọi lứa tuổi, có quảng cáo.
 
 | | vi-VN | en-US | zh-CN | ja-JP |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Cờ Vua Có Thầy – học cờ vua với máy, có "thầy" kèm từng nư�
 Máy không chỉ đánh với bạn: sau mỗi nước, thầy chấm điểm và giải thích bằng lời dễ hiểu vì sao nước đó hay hay dở, và chỉ ra nước tốt hơn.
 
 ♟ CHƠI VỚI MÁY – ENGINE STOCKFISH
-• 8 cấp độ: Mới học, Tập sự, Phong trào, Kỳ thủ (~1400), Khá (~1700), Giỏi (~2000), Kiện tướng (~2400), Đại kiện tướng
+• 10 cấp độ: Mới học, Tập sự, Phong trào, Kỳ thủ (~1400), Khá (~1700), Giỏi (~2000), Kiện tướng (~2400), Đại kiện tướng (~2650), Siêu đại kiện tướng (~2850), Vua cờ
 • Cầm Trắng hoặc Đen; cờ chấp Tốt, Mã, Xe, Hậu – hoặc bạn chấp máy
 • Chế độ "Chỉ đánh cờ": tắt thầy kèm khi chỉ muốn đánh với máy
 • Không cần đăng nhập, chơi không cần mạng
@@ -75,7 +75,7 @@ Chess Coach – learn chess against the computer, with a coach at your side.
 The computer doesn't just play you: after every move, your coach grades it, explains in plain words why it was good or bad, and shows a better move. You see where you went wrong and improve faster.
 
 ♟ PLAY THE COMPUTER – STOCKFISH ENGINE
-• 8 levels: Beginner, Novice, Casual player, Club player (~1400), Strong (~1700), Expert (~2000), Master (~2400), Grandmaster
+• 10 levels: Beginner, Novice, Casual player, Club player (~1400), Strong (~1700), Expert (~2000), Master (~2400), Grandmaster (~2650), Super grandmaster (~2850), Chess king
 • Play White or Black; odds games without a pawn, knight, rook or queen – either side
 • "Just play" mode: turn the coach off when you only want a game
 • No sign-in needed, plays offline
@@ -101,7 +101,7 @@ English, Tiếng Việt, 中文, 日本語. Engine: Stockfish (GPL v3). Free, wi
 电脑不只是陪你下：每走一步，老师都会打分，用浅显的话讲清这步好在哪、错在哪，并给出更好的着法。知道自己错在哪里，进步更快。
 
 ♟ 人机对弈——Stockfish 引擎
-• 8个等级：初学、入门、业余、棋手（约1400）、好手（约1700）、高手（约2000）、大师（约2400）、特级大师
+• 10个等级：初学、入门、业余、棋手（约1400）、好手（约1700）、高手（约2000）、大师（约2400）、特级大师（约2650）、超级特级大师（约2850）、棋王
 • 可执白或执黑；让兵、让马、让车、让后——也可以你让电脑
 • "只下棋"模式：只想对弈时可关闭老师陪练
 • 无需登录，离线可玩
@@ -127,7 +127,7 @@ English, Tiếng Việt, 中文, 日本語. Engine: Stockfish (GPL v3). Free, wi
 コンピュータはただ相手をするだけではありません。一手ごとに先生が評価し、なぜ良い手・悪い手なのかをわかりやすく解説して、より良い手を示します。どこで間違えたかがわかるので、上達が早くなります。
 
 ♟ コンピュータと対局 – Stockfish エンジン
-• 8レベル：入門、初心者、アマ初級、アマ中級（約1400）、アマ上級（約1700）、強豪（約2000）、マスター（約2400）、グランドマスター
+• 10レベル：入門、初心者、アマ初級、アマ中級（約1400）、アマ上級（約1700）、強豪（約2000）、マスター（約2400）、グランドマスター（約2650）、スーパーGM（約2850）、チェス王
 • 白番・黒番を選択可能。ポーン・ナイト・ルーク・クイーン落ちの駒落ち対局（どちらの側も）
 •「対局のみ」モード：対局だけしたい時は先生をオフに
 • ログイン不要、オフラインで遊べます
@@ -144,6 +144,41 @@ English, Tiếng Việt, 中文, 日本語. Engine: Stockfish (GPL v3). Free, wi
 🧩 1〜4手メイトの問題600問 – 難易度5段階、「あなた向けの問題」、毎日新しい問題
 
 日本語・English・Tiếng Việt・中文。エンジン：Stockfish（GPL v3）。無料（広告あり）。
+```
+
+## Có gì mới – 1.2.0 (≤ 500 ký tự)
+```
+<en-US>
+• 2 new, stronger computer levels: Super grandmaster (~2850 Elo) and Chess king – now 10 levels, Grandmaster ~2650
+• Fixed puzzles, Today's practice and notebook review: pieces could be selected but not moved
+• Fixed Today's practice and Today's puzzle not loading
+• The full puzzle collection is back
+• Cleaner ads: no ads when you tap New game, Close or Back to home
+• Stability improvements
+</en-US>
+<ja-JP>
+• より強いレベルを2つ追加：スーパーGM（約2850 Elo）とチェス王 – 全10レベル、グランドマスターは約2650
+• 問題・今日の練習・ミスノート復習で、駒を選べても動かせない不具合を修正
+• 「今日の練習」と「今日の問題」が読み込めない問題を修正
+• 問題集がすべて使えるようになりました
+• 広告をすっきり：新しい対局・閉じる・ホームに戻る操作では広告を表示しません
+• 安定性の向上
+</ja-JP>
+<vi-VN>
+• Thêm 2 cấp máy mạnh hơn: Siêu đại kiện tướng (~2850 Elo) và Vua cờ – nay có 10 cấp, cấp 8 Đại kiện tướng ~2650
+• Sửa lỗi bài thế, Buổi tập hôm nay và Ôn sổ tay: chọn được quân nhưng không đi được
+• Sửa lỗi Buổi tập hôm nay và Bài hôm nay không tải được bài
+• Kho bài thế đầy đủ đã trở lại
+• Quảng cáo gọn gàng hơn: không hiện khi bấm Ván mới, Đóng hay Về trang chủ
+</vi-VN>
+<zh-CN>
+• 新增两个更强的电脑等级：超级特级大师（约2850等级分）和棋王——现共10级，特级大师约2650
+• 修复习题、今日练习和错题复习中能选中棋子却无法走棋的问题
+• 修复"今日练习"和"今日题"无法加载的问题
+• 完整题库已恢复
+• 广告更清爽：点击"新棋局"、关闭或返回首页时不再显示广告
+• 提升稳定性
+</zh-CN>
 ```
 
 ## Có gì mới – 1.1.3 (≤ 500 ký tự)

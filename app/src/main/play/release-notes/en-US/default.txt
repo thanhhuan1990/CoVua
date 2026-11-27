@@ -1,3 +1,4 @@
+• 2 new, stronger computer levels: Super grandmaster (~2850 Elo) and Chess king – now 10 levels, Grandmaster ~2650
 • Fixed puzzles, Today's practice and notebook review: pieces could be selected but not moved
 • Fixed Today's practice and Today's puzzle not loading
 • The full puzzle collection is back
